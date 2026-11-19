@@ -6,6 +6,10 @@ All notable changes to [bpmnlint-plugin-camunda-compat](https://github.com/camun
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FEAT`: add `no-case` and `no-stage` rules for `zeebe:Case` and `zeebe:Stage` before Camunda 8.11
+* `FEAT`: add `stage` rule warning about stage markers that a case ignores, from Camunda 8.11
+* `FEAT`: add `no-call-activity-in-case` rule warning about call activities in a case, from Camunda 8.11
+
 ## 2.63.1
 
 * `FIX`: accept more ISO 8601 date forms the engine accepts in `timer`, `timer-past-date` and `task-schedule`: fractional seconds, omitted seconds, `Z` with a zone ID, and offsets up to `±18:00` ([#281](https://github.com/camunda/bpmnlint-plugin-camunda-compat/issues/281))

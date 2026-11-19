@@ -45,4 +45,8 @@ module.exports.ERROR_TYPES = Object.freeze({
   AGENT_TOOL_OUTPUT_KEY_OVERWRITE: 'camunda.agentToolOutputKeyOverwrite',
   AGENT_TOOL_RESULT_MISSING: 'camunda.agentToolResultMissing',
   AGENT_TOOL_DOCUMENTATION_MISSING: 'camunda.agentToolDocumentationMissing',
+  CASE_CALL_ACTIVITY_NOT_SUPPORTED: 'camunda.caseCallActivityNotSupported',
+  CASE_STAGE_NESTED: 'camunda.caseStageNested',
+  CASE_STAGE_NON_INTERRUPTING: 'camunda.caseStageNonInterrupting',
+  CASE_STAGE_OUTSIDE_CASE: 'camunda.caseStageOutsideCase',
 });

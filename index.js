@@ -16,6 +16,7 @@ const camundaCloud10Rules = withConfig({
   'no-business-id': 'error',
   'no-candidate-users': 'error',
   'no-cancel-execution-listener': 'error',
+  'no-case': 'error',
   'no-execution-listener-headers': 'error',
   'no-execution-listeners': 'error',
   'no-expression': 'error',
@@ -24,6 +25,7 @@ const camundaCloud10Rules = withConfig({
   'no-multiple-none-start-events': 'error',
   'no-priority-definition': 'error',
   'no-propagate-all-parent-variables': 'error',
+  'no-stage': 'error',
   'no-task-listeners': 'error',
   'no-task-schedule': 'error',
   'no-template': 'error',
@@ -138,7 +140,14 @@ const camundaCloud810Rules = withConfig({
   'unresolvable-secret-reference': 'error'
 }, { version: '8.10' });
 
-const camundaCloud811Rules = withConfig(camundaCloud810Rules, { version: '8.11' });
+const camundaCloud811Rules = withConfig({
+  ...omit(camundaCloud810Rules, [
+    'no-case',
+    'no-stage'
+  ]),
+  'no-call-activity-in-case': 'warn',
+  'stage': 'warn'
+}, { version: '8.11' });
 
 const camundaPlatform719Rules = withConfig({
   'history-time-to-live': 'info'
@@ -208,8 +217,10 @@ const rules = {
   'no-binding-type': './rules/camunda-cloud/no-binding-type',
   'no-business-id': './rules/camunda-cloud/no-business-id',
   'no-before-all-execution-listener': './rules/camunda-cloud/no-before-all-execution-listener',
+  'no-call-activity-in-case': './rules/camunda-cloud/no-call-activity-in-case',
   'no-candidate-users': './rules/camunda-cloud/no-candidate-users',
   'no-cancel-execution-listener': './rules/camunda-cloud/no-cancel-execution-listener',
+  'no-case': './rules/camunda-cloud/no-case',
   'no-execution-listener-headers': './rules/camunda-cloud/no-execution-listener-headers',
   'no-execution-listeners': './rules/camunda-cloud/no-execution-listeners',
   'no-expression': './rules/camunda-cloud/no-expression',
@@ -220,6 +231,7 @@ const rules = {
   'no-priority-definition': './rules/camunda-cloud/no-priority-definition',
   'no-propagate-all-parent-variables': './rules/camunda-cloud/no-propagate-all-parent-variables',
   'no-signal-event-sub-process': './rules/camunda-cloud/no-signal-event-sub-process',
+  'no-stage': './rules/camunda-cloud/no-stage',
   'no-task-schedule': './rules/camunda-cloud/no-task-schedule',
   'no-task-listeners': './rules/camunda-cloud/no-task-listeners',
   'no-template': './rules/camunda-cloud/no-template',
@@ -231,6 +243,7 @@ const rules = {
   'secrets': './rules/camunda-cloud/secrets',
   'sequence-flow-condition': './rules/camunda-cloud/sequence-flow-condition',
   'signal-reference': './rules/camunda-cloud/signal-reference',
+  'stage': './rules/camunda-cloud/stage',
   'start-event-form': './rules/camunda-cloud/start-event-form',
   'start-event-form-embedded': './rules/camunda-cloud/start-event-form-embedded',
   'subscription': './rules/camunda-cloud/subscription',
