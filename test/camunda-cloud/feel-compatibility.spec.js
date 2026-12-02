@@ -78,10 +78,54 @@ const valid = [
         </bpmn:serviceTask>
       </bpmn:process>
     `))
+  },
+  {
+    name: 'from json (user function of the same name)',
+    config: { version: '8.6' },
+    moddleElement: createModdle(createProcess(`
+      <bpmn:serviceTask id="Task_1">
+        <bpmn:extensionElements>
+          <zeebe:ioMapping>
+            <zeebe:input source="={ from json: function(x) x, y: from json(input) }.y" target="InputVariable_1" />
+          </zeebe:ioMapping>
+        </bpmn:extensionElements>
+      </bpmn:serviceTask>
+    `))
   }
 ];
 
 const invalid = [
+  {
+    name: 'from json, quoted with backticks (engine version too old)',
+    config: { version: '8.6' },
+    moddleElement: createModdle(createProcess(`
+      <bpmn:serviceTask id="Task_1">
+        <bpmn:extensionElements>
+          <zeebe:ioMapping>
+            <zeebe:input source="=\`from json\`(input)" target="InputVariable_1" />
+          </zeebe:ioMapping>
+        </bpmn:extensionElements>
+      </bpmn:serviceTask>
+    `)),
+    report: {
+      id: 'Task_1',
+      message: 'FEEL function <from json> requires Camunda >=8.9',
+      path: [
+        'extensionElements',
+        'values',
+        0,
+        'inputParameters',
+        0,
+        'source'
+      ],
+      data: {
+        type: ERROR_TYPES.FEEL_EXPRESSION_UNSUPPORTED_FUNCTION,
+        node: 'zeebe:Input',
+        parentNode: 'Task_1',
+        property: 'source'
+      }
+    }
+  },
   {
     name: 'from json (engine version too old)',
     config: { version: '8.6' },

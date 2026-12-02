@@ -25,6 +25,7 @@ module.exports = skipInNonExecutableProcess(function(config = {}) {
   const { version } = config;
   const builtins = [ ...camundaBuiltins, ...camundaReservedNameBuiltins ];
   const unavailableByName = getUnavailableBuiltins(builtins, version);
+  const unavailableNames = Array.from(unavailableByName.keys());
 
   const feelAnalyzer = new FeelAnalyzer({
     parserDialect: 'camunda',
@@ -59,6 +60,10 @@ module.exports = skipInNonExecutableProcess(function(config = {}) {
       }
 
       const expression = propertyValue.substring(1);
+
+      if (!unavailableNames.some(name => expression.includes(name))) {
+        return;
+      }
 
       const { valid, functions = [] } = feelAnalyzer.analyzeExpression(expression);
 
