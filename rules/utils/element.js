@@ -247,12 +247,20 @@ module.exports.hasDuplicatedPropertiesValues = function(node, containerPropertyN
 };
 
 module.exports.hasProperties = function(node, properties, parentNode = null, nodePath) {
+  let path = nodePath;
+
+  const getNodePath = () => {
+    if (path === undefined) {
+      path = getPath(node, parentNode);
+    }
+
+    return path || [];
+  };
+
   return Object.entries(properties).reduce((results, property) => {
     const [ propertyName, propertyChecks ] = property;
 
     const { allowedVersion = null } = propertyChecks;
-
-    const path = nodePath === undefined ? getPath(node, parentNode) : nodePath;
 
     const propertyValue = node.get(propertyName);
 
@@ -263,7 +271,7 @@ module.exports.hasProperties = function(node, properties, parentNode = null, nod
           message: allowedVersion
             ? `Element of type <${ node.$type }> without property <${ propertyName }> only allowed by Camunda ${ allowedVersion } or newer`
             : `Element of type <${ node.$type }> must have property <${ propertyName }>`,
-          path: pathConcat(path || [], propertyName),
+          path: pathConcat(getNodePath(), propertyName),
           data: addAllowedVersion({
             type: ERROR_TYPES.PROPERTY_REQUIRED,
             node,
@@ -282,7 +290,7 @@ module.exports.hasProperties = function(node, properties, parentNode = null, nod
           ...results,
           {
             message: `Element of type <${ node.$type }> must have property <${ propertyName }> if it has property <${ propertyChecks.dependentRequired }>`,
-            path: pathConcat(path || [], propertyName),
+            path: pathConcat(getNodePath(), propertyName),
             data: {
               type: ERROR_TYPES.PROPERTY_DEPENDENT_REQUIRED,
               node,
@@ -310,7 +318,7 @@ module.exports.hasProperties = function(node, properties, parentNode = null, nod
           message: allowedVersion
             ? `Property <${ propertyName }> of type <${ propertyValue.$type }> only allowed by Camunda ${ allowedVersion } or newer`
             : `Property <${ propertyName }> of type <${ propertyValue.$type }> not allowed`,
-          path: pathConcat(path || [], propertyName),
+          path: pathConcat(getNodePath(), propertyName),
           data: addAllowedVersion({
             type: ERROR_TYPES.PROPERTY_TYPE_NOT_ALLOWED,
             node,
@@ -327,7 +335,7 @@ module.exports.hasProperties = function(node, properties, parentNode = null, nod
         ...results,
         {
           message: `Property <${ propertyName }> must have value of <${ propertyChecks.value }>`,
-          path: pathConcat(path || [], propertyName),
+          path: pathConcat(getNodePath(), propertyName),
           data: {
             type: ERROR_TYPES.PROPERTY_VALUE_REQUIRED,
             node,
@@ -346,7 +354,7 @@ module.exports.hasProperties = function(node, properties, parentNode = null, nod
           message: allowedVersion
             ? `Property <${ propertyName }> only allowed by Camunda ${ allowedVersion } or newer`
             : `Property <${ propertyName }> not allowed`,
-          path: pathConcat(path || [], propertyName),
+          path: pathConcat(getNodePath(), propertyName),
           data: addAllowedVersion({
             type: ERROR_TYPES.PROPERTY_NOT_ALLOWED,
             node,
@@ -364,7 +372,7 @@ module.exports.hasProperties = function(node, properties, parentNode = null, nod
           message: allowedVersion
             ? `Property value of <${ truncate(propertyValue) }> only allowed by Camunda ${ allowedVersion } or newer`
             : `Property value of <${ truncate(propertyValue) }> not allowed`,
-          path: pathConcat(path || [], propertyName),
+          path: pathConcat(getNodePath(), propertyName),
           data: addAllowedVersion({
             type: ERROR_TYPES.PROPERTY_VALUE_NOT_ALLOWED,
             node,
