@@ -2,10 +2,6 @@ const { is } = require('bpmnlint-utils');
 
 const { getPath, pathConcat } = require('@bpmn-io/moddle-utils');
 
-const { FeelAnalyzer } = require('@bpmn-io/feel-analyzer');
-
-const { camundaReservedNameBuiltins } = require('@camunda/feel-builtins');
-
 const { reportErrors } = require('../utils/reporter');
 
 const { ERROR_TYPES } = require('../utils/error-types');
@@ -15,14 +11,9 @@ const { annotateRule } = require('../helper');
 
 const { findParentNode } = require('../utils/element');
 
-const { isFeelProperty } = require('./utils/feel');
+const { isFeelProperty, isValidExpression } = require('./utils/feel');
 
 module.exports = skipInNonExecutableProcess(function() {
-  const feelAnalyzer = new FeelAnalyzer({
-    parserDialect: 'camunda',
-    reservedNameBuiltins: camundaReservedNameBuiltins
-  });
-
   function check(node, reporter) {
     if (is(node, 'bpmn:Expression')) {
       return;
@@ -45,9 +36,7 @@ module.exports = skipInNonExecutableProcess(function() {
         return;
       }
 
-      const { valid } = feelAnalyzer.analyzeExpression(propertyValue.substring(1));
-
-      if (!valid) {
+      if (!isValidExpression(propertyValue.substring(1))) {
         const path = getPath(node, parentNode);
 
         errors.push({

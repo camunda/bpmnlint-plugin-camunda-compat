@@ -1,6 +1,8 @@
 const { isString } = require('min-dash');
 
-const { parser } = require('@bpmn-io/lezer-feel');
+const { parser, trackVariables } = require('@bpmn-io/lezer-feel');
+
+const { camundaReservedNameBuiltins } = require('@camunda/feel-builtins');
 
 // Properties ignored globally
 const IGNORED_PROPERTIES = [
@@ -31,6 +33,23 @@ const isIgnoredProperty = (node, propertyName) => {
 const isFeelProperty = (node, propertyName, value) => {
   return !isIgnoredProperty(node, propertyName) && isString(value) && value.startsWith('=');
 };
+
+// mirrors the parser of `FeelAnalyzer`, so that both agree on validity
+const camundaExpressionParser = parser.configure({
+  top: 'Expression',
+  dialect: 'camunda',
+  contextTracker: trackVariables(
+    camundaReservedNameBuiltins.reduce((context, { name }) => {
+      context[ name ] = () => {};
+
+      return context;
+    }, {})
+  )
+});
+
+function isValidExpression(expression) {
+  return !hasErrorNode(camundaExpressionParser.parse(expression).topNode);
+}
 
 // ─── fromAi() lezer helpers ─────────────────────────────────────────────────
 // Used by agent-fromai-contract to locate fromAi() calls and read their
@@ -350,6 +369,7 @@ function findSecretReferenceViolations(expr) {
 
 module.exports = {
   isFeelProperty,
+  isValidExpression,
   findSecretReferenceViolations,
   containsSecretReferenceLiteral,
   CORRECT_NAME,

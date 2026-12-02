@@ -10,10 +10,83 @@ chai.use(sinonChai);
 
 const { parser } = require('@bpmn-io/lezer-feel');
 
-const { findFunctionInvocations } = require('../../../rules/camunda-cloud/utils/feel');
+const { FeelAnalyzer } = require('@bpmn-io/feel-analyzer');
+
+const { camundaReservedNameBuiltins } = require('@camunda/feel-builtins');
+
+const {
+  findFunctionInvocations,
+  isValidExpression
+} = require('../../../rules/camunda-cloud/utils/feel');
 
 
 describe('camunda-cloud/utils/feel', function() {
+
+  describe('#isValidExpression', function() {
+
+    const feelAnalyzer = new FeelAnalyzer({
+      parserDialect: 'camunda',
+      reservedNameBuiltins: camundaReservedNameBuiltins
+    });
+
+    [
+      [ 'a + 1', true ],
+      [ 'a +', false ],
+      [ '', false ],
+
+      // reserved-name builtin, contains the keyword `or`
+      [ 'get or else(a, b)', true ],
+
+      // builtins and names with spaces
+      [ 'date and time("2020-01-01T00:00:00")', true ],
+      [ 'years and months duration(a, b)', true ],
+      [ 'string join(a, ", ")', true ],
+      [ 'my var + 1', true ],
+      [ '`a b` + 1', true ],
+      [ '{ "a b": 1 }.`a b`', true ],
+
+      // keywords
+      [ 'if a then b', false ],
+      [ 'if a then b else c', true ],
+      [ 'for x in y', false ],
+      [ 'for x in y return x', true ],
+      [ 'a.then', false ],
+      [ 'then', false ],
+      [ 'null', true ],
+      [ 'a instance of number', true ],
+      [ 'function(a) a + 1', true ],
+
+      // unicode
+      [ 'größe + 1', true ],
+      [ '名前 * 2', true ],
+      [ '😀', true ],
+      [ 'a\u200Bb', false ],
+
+      // other syntax
+      [ '{a: 1,', false ],
+      [ '> 5', true ],
+      [ '[1..5]', true ],
+      [ '@"2020-01-01"', true ],
+      [ 'x /* c */ y', true ],
+      [ '/* unclosed', false ]
+    ].forEach(([ expression, expected ]) => {
+
+      it(`should return <${ expected }> for ${ JSON.stringify(expression) }`, function() {
+
+        // assume
+        expect(feelAnalyzer.analyzeExpression(expression).valid).to.equal(expected);
+
+        // when
+        const valid = isValidExpression(expression);
+
+        // then
+        expect(valid).to.equal(expected);
+      });
+
+    });
+
+  });
+
 
   describe('#findFunctionInvocations', function() {
 
