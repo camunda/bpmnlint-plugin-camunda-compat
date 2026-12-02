@@ -8,12 +8,12 @@ function skipInNonExecutableProcess(ruleFactory) {
 
     const { version, platform = 'camunda-cloud' } = config;
 
-    function check(node, reporter) {
-      if (platform === 'camunda-cloud' && version && greaterOrEqual(version, '8.2') && isNonExecutableProcess(node)) {
-        return false;
-      }
+    const skipsNonExecutableProcess =
+      (platform === 'camunda-cloud' && version && greaterOrEqual(version, '8.2')) ||
+      platform === 'camunda-platform';
 
-      if (platform === 'camunda-platform' && isNonExecutableProcess(node)) {
+    function check(node, reporter) {
+      if (skipsNonExecutableProcess && isNonExecutableProcess(node)) {
         return false;
       }
 
