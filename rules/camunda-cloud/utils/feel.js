@@ -47,6 +47,10 @@ const NAME_ALIASES = [ 'fromai', 'fromAI' ];
 const PARAMETER_NAMES = [ 'value', 'description', 'type', 'schema', 'options' ];
 
 function findFunctionInvocations(expr) {
+  if (!expr.toLowerCase().includes(CORRECT_NAME.toLowerCase())) {
+    return [];
+  }
+
   const tree = parser.parse(expr);
   const result = [];
 
