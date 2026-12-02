@@ -1,11 +1,24 @@
+const chai = require('chai');
+
+const { expect } = chai;
+
+const sinon = require('sinon');
+
+const { default: sinonChai } = require('sinon-chai');
+
+chai.use(sinonChai);
+
 const RuleTester = require('bpmnlint/lib/testers/rule-tester');
+
+const { FeelAnalyzer } = require('@bpmn-io/feel-analyzer');
 
 const rule = require('../../rules/camunda-cloud/feel');
 
 const {
   createDefinitions,
   createModdle,
-  createProcess
+  createProcess,
+  lintWithNewLinter
 } = require('../helper');
 
 const { ERROR_TYPES } = require('../../rules/utils/element');
@@ -261,4 +274,82 @@ const invalid = [
 RuleTester.verify('feel', rule, {
   valid,
   invalid
+});
+
+
+describe('rules/feel - cache', function() {
+
+  let analyzeSpy;
+
+  beforeEach(function() {
+    analyzeSpy = sinon.spy(FeelAnalyzer.prototype, 'analyzeExpression');
+  });
+
+  afterEach(function() {
+    sinon.restore();
+  });
+
+
+  it('should analyze expression once across lint runs', async function() {
+
+    // given
+    const { root } = await createModdle(createProcess(`
+      <bpmn:serviceTask id="Task_1">
+        <bpmn:extensionElements>
+          <zeebe:ioMapping>
+            <zeebe:input source="=feelCacheSpec_valid + 1" target="a" />
+            <zeebe:input source="=feelCacheSpec_invalid +" target="b" />
+          </zeebe:ioMapping>
+        </bpmn:extensionElements>
+      </bpmn:serviceTask>
+    `));
+
+    // when
+    const firstReports = await lintWithNewLinter(rule, root);
+    const secondReports = await lintWithNewLinter(rule, root);
+
+    // then
+    expect(analyzeSpy).to.have.been.calledTwice;
+    expect(analyzeSpy).to.have.been.calledWith('feelCacheSpec_valid + 1');
+    expect(analyzeSpy).to.have.been.calledWith('feelCacheSpec_invalid +');
+
+    expect(firstReports).to.have.length(1);
+    expect(secondReports).to.eql(firstReports);
+  });
+
+
+  it('should analyze changed expression', async function() {
+
+    // given
+    const { root } = await createModdle(createProcess(`
+      <bpmn:serviceTask id="Task_1">
+        <bpmn:extensionElements>
+          <zeebe:ioMapping>
+            <zeebe:input source="=feelCacheSpec_before" target="a" />
+          </zeebe:ioMapping>
+        </bpmn:extensionElements>
+      </bpmn:serviceTask>
+    `));
+
+    await lintWithNewLinter(rule, root);
+
+    const input = root.get('rootElements')[ 0 ]
+      .get('flowElements')[ 0 ]
+      .get('extensionElements')
+      .get('values')[ 0 ]
+      .get('inputParameters')[ 0 ];
+
+    input.set('source', '=feelCacheSpec_after +');
+
+    analyzeSpy.resetHistory();
+
+    // when
+    const reports = await lintWithNewLinter(rule, root);
+
+    // then
+    expect(analyzeSpy).to.have.been.calledOnceWith('feelCacheSpec_after +');
+
+    expect(reports).to.have.length(1);
+  });
+
 });

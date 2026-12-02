@@ -14,7 +14,18 @@ const { skipInNonExecutableProcess } = require('../utils/rule');
 
 const { findParentNode } = require('../utils/element');
 
-const { isFeelProperty } = require('./utils/feel');
+const { LruCache } = require('../utils/lru-cache');
+
+const { FEEL_CACHE_SIZE, isFeelProperty } = require('./utils/feel');
+
+const feelAnalyzer = new FeelAnalyzer({
+  parserDialect: 'camunda',
+  builtins: camundaBuiltins,
+  reservedNameBuiltins: camundaReservedNameBuiltins
+});
+
+// called builtins by expression, kept across lint runs
+const calledBuiltinsCache = new LruCache(FEEL_CACHE_SIZE);
 
 /**
  * Reports calls to FEEL builtins that aren't available in the target Camunda
@@ -25,12 +36,6 @@ module.exports = skipInNonExecutableProcess(function(config = {}) {
   const { version } = config;
   const builtins = [ ...camundaBuiltins, ...camundaReservedNameBuiltins ];
   const unavailableByName = getUnavailableBuiltins(builtins, version);
-
-  const feelAnalyzer = new FeelAnalyzer({
-    parserDialect: 'camunda',
-    builtins: camundaBuiltins,
-    reservedNameBuiltins: camundaReservedNameBuiltins
-  });
 
   function check(node, reporter) {
     if (is(node, 'bpmn:Expression')) {
@@ -60,19 +65,17 @@ module.exports = skipInNonExecutableProcess(function(config = {}) {
 
       const expression = propertyValue.substring(1);
 
-      const { valid, functions = [] } = feelAnalyzer.analyzeExpression(expression);
+      const calledBuiltins = getCalledBuiltins(expression);
 
       // Skip invalid expressions; the `feel` rule reports the syntax error
-      if (!valid) {
+      if (!calledBuiltins) {
         return;
       }
 
-      const unsupported = functions.find(
-        ({ name, type }) => type === 'builtin' && unavailableByName.has(name)
-      );
+      const unsupported = calledBuiltins.find(name => unavailableByName.has(name));
 
       if (unsupported) {
-        const builtin = unavailableByName.get(unsupported.name);
+        const builtin = unavailableByName.get(unsupported);
         const path = getPath(node, parentNode);
 
         errors.push({
@@ -97,6 +100,28 @@ module.exports = skipInNonExecutableProcess(function(config = {}) {
     check
   };
 });
+
+/**
+ * Returns the names of the builtins an expression calls, or `null` if the
+ * expression is invalid. The result is shared and must not be modified.
+ *
+ * @param { string } expression
+ *
+ * @return { string[] | null }
+ */
+function getCalledBuiltins(expression) {
+  return calledBuiltinsCache.get(expression, () => {
+    const { valid, functions = [] } = feelAnalyzer.analyzeExpression(expression);
+
+    if (!valid) {
+      return null;
+    }
+
+    return functions
+      .filter(({ type }) => type === 'builtin')
+      .map(({ name }) => name);
+  });
+}
 
 /**
  * Returns a map of builtin names to their definitions for builtins

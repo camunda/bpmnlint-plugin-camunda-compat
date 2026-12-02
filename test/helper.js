@@ -8,6 +8,8 @@ const camundaModdleSchema = require('camunda-bpmn-moddle/resources/camunda.json'
 
 const { readFileSync } = require('fs');
 
+const Linter = require('bpmnlint/lib/linter');
+
 module.exports.createCollaboration = function(bpmn = '', bpmndi = '') {
   return createDefinitions(`
     <bpmn:collaboration id="Collaboration_1">
@@ -86,6 +88,35 @@ async function createModdle(xml, executionPlatform = 'camunda-cloud') {
 }
 
 module.exports.createModdle = createModdle;
+
+/**
+ * Lints with a new linter, as Camunda Modeler does on every change, and
+ * returns the reports of the given rule.
+ *
+ * @param { Function } rule
+ * @param { ModdleElement } root
+ * @param { Object } [config]
+ *
+ * @return { Promise<Object[]> }
+ */
+module.exports.lintWithNewLinter = async function(rule, root, config = {}) {
+  const linter = new Linter({
+    resolver: {
+      resolveRule: () => rule,
+      resolveConfig: () => {
+        throw new Error('not implemented');
+      }
+    }
+  });
+
+  const reports = await linter.lint(root, {
+    rules: {
+      rule: [ 'error', config ]
+    }
+  });
+
+  return reports.rule || [];
+};
 
 module.exports.createModdleCamundaCloud = function(xml) {
   return createModdle(xml, 'camunda-cloud');

@@ -32,6 +32,11 @@ const isFeelProperty = (node, propertyName, value) => {
   return !isIgnoredProperty(node, propertyName) && isString(value) && value.startsWith('=');
 };
 
+// Number of FEEL expressions a rule keeps analysis results for across lint
+// runs, at least. Must exceed the distinct expressions of a large diagram, a
+// few thousand; see `LruCache`.
+const FEEL_CACHE_SIZE = 20000;
+
 // ─── fromAi() lezer helpers ─────────────────────────────────────────────────
 // Used by agent-fromai-contract to locate fromAi() calls and read their
 // arguments, written either positionally or as named parameters.
@@ -360,6 +365,7 @@ function findSecretReferenceViolations(expr) {
 }
 
 module.exports = {
+  FEEL_CACHE_SIZE,
   isFeelProperty,
   findSecretReferenceViolations,
   containsSecretReferenceLiteral,

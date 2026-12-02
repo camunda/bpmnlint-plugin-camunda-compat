@@ -15,14 +15,19 @@ const { annotateRule } = require('../helper');
 
 const { findParentNode } = require('../utils/element');
 
-const { isFeelProperty } = require('./utils/feel');
+const { LruCache } = require('../utils/lru-cache');
+
+const { FEEL_CACHE_SIZE, isFeelProperty } = require('./utils/feel');
+
+const feelAnalyzer = new FeelAnalyzer({
+  parserDialect: 'camunda',
+  reservedNameBuiltins: camundaReservedNameBuiltins
+});
+
+// validity by expression, kept across lint runs
+const validityCache = new LruCache(FEEL_CACHE_SIZE);
 
 module.exports = skipInNonExecutableProcess(function() {
-  const feelAnalyzer = new FeelAnalyzer({
-    parserDialect: 'camunda',
-    reservedNameBuiltins: camundaReservedNameBuiltins
-  });
-
   function check(node, reporter) {
     if (is(node, 'bpmn:Expression')) {
       return;
@@ -45,9 +50,7 @@ module.exports = skipInNonExecutableProcess(function() {
         return;
       }
 
-      const { valid } = feelAnalyzer.analyzeExpression(propertyValue.substring(1));
-
-      if (!valid) {
+      if (!isValidExpression(propertyValue.substring(1))) {
         const path = getPath(node, parentNode);
 
         errors.push({
@@ -72,3 +75,12 @@ module.exports = skipInNonExecutableProcess(function() {
     check
   });
 });
+
+/**
+ * @param { string } expression
+ *
+ * @return { boolean }
+ */
+function isValidExpression(expression) {
+  return validityCache.get(expression, () => feelAnalyzer.analyzeExpression(expression).valid);
+}

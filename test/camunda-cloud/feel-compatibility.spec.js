@@ -1,11 +1,24 @@
+const chai = require('chai');
+
+const { expect } = chai;
+
+const sinon = require('sinon');
+
+const { default: sinonChai } = require('sinon-chai');
+
+chai.use(sinonChai);
+
 const RuleTester = require('bpmnlint/lib/testers/rule-tester');
+
+const { FeelAnalyzer } = require('@bpmn-io/feel-analyzer');
 
 const rule = require('../../rules/camunda-cloud/feel-compatibility');
 
 const {
   createDefinitions,
   createModdle,
-  createProcess
+  createProcess,
+  lintWithNewLinter
 } = require('../helper');
 
 const { ERROR_TYPES } = require('../../rules/utils/element');
@@ -146,4 +159,57 @@ const invalid = [
 RuleTester.verify('feel-compatibility', rule, {
   valid,
   invalid
+});
+
+
+describe('rules/feel-compatibility - cache', function() {
+
+  let analyzeSpy;
+
+  beforeEach(function() {
+    analyzeSpy = sinon.spy(FeelAnalyzer.prototype, 'analyzeExpression');
+  });
+
+  afterEach(function() {
+    sinon.restore();
+  });
+
+
+  it('should analyze expression once across lint runs and versions', async function() {
+
+    // given
+    const { root } = await createModdle(createProcess(`
+      <bpmn:serviceTask id="Task_1">
+        <bpmn:extensionElements>
+          <zeebe:ioMapping>
+            <zeebe:input source="=from json(feelCompatibilityCacheSpec)" target="a" />
+            <zeebe:input source="=partition(feelCompatibilityCacheSpec, 2)" target="b" />
+            <zeebe:input source="=feelCompatibilityCacheSpec +" target="c" />
+          </zeebe:ioMapping>
+        </bpmn:extensionElements>
+      </bpmn:serviceTask>
+    `));
+
+    // when
+    const firstReports = await lintWithNewLinter(rule, root, { version: '8.8' });
+    const secondReports = await lintWithNewLinter(rule, root, { version: '8.8' });
+    const otherVersionReports = await lintWithNewLinter(rule, root, { version: '8.6' });
+
+    // then
+    expect(analyzeSpy).to.have.been.calledThrice;
+    expect(analyzeSpy).to.have.been.calledWith('from json(feelCompatibilityCacheSpec)');
+    expect(analyzeSpy).to.have.been.calledWith('partition(feelCompatibilityCacheSpec, 2)');
+    expect(analyzeSpy).to.have.been.calledWith('feelCompatibilityCacheSpec +');
+
+    expect(firstReports.map(report => report.message)).to.eql([
+      'FEEL function <from json> requires Camunda >=8.9'
+    ]);
+    expect(secondReports).to.eql(firstReports);
+
+    expect(otherVersionReports.map(report => report.message)).to.eql([
+      'FEEL function <from json> requires Camunda >=8.9',
+      'FEEL function <partition> requires Camunda >=8.7'
+    ]);
+  });
+
 });
