@@ -554,6 +554,19 @@ const invalid = [
       path: [ 'extensionElements', 'values', 0, 'inputParameters', 0, 'source' ]
     }
   },
+  {
+    name: 'T16b — function name casing typo (FROMAI)',
+    config: { version: '8.8' },
+    moddleElement: createModdle(agenticInput(
+      `=FROMAI(toolCall.url, ${GOOD_DESC})`
+    )),
+    report: {
+      id: 'Task_1',
+      message: 'Wrong function name "FROMAI". Use fromAi (case-sensitive).',
+      data: { type: ERROR_TYPES.AGENT_FEEL_FUNCTION_NAME_INVALID },
+      path: [ 'extensionElements', 'values', 0, 'inputParameters', 0, 'source' ]
+    }
+  },
 
   // ─── Context errors ────────────────────────────────────────────────────────
 

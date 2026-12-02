@@ -46,7 +46,22 @@ const NAME_ALIASES = [ 'fromai', 'fromAI' ];
 // "valu", which the engine drops.
 const PARAMETER_NAMES = [ 'value', 'description', 'type', 'schema', 'options' ];
 
+/**
+ * Finds the fromAi() calls in a FEEL expression, matching the function name
+ * case-insensitively.
+ *
+ * @param { string } expr - the FEEL expression, without the leading `=`
+ *
+ * @return { Array<{ name: string, node: SyntaxNode }> }
+ */
 function findFunctionInvocations(expr) {
+
+  // A matched name is a slice of `expr` that lowercases to `fromai`, so an
+  // expression without that text has no match and needs no parse.
+  if (!expr.toLowerCase().includes(CORRECT_NAME.toLowerCase())) {
+    return [];
+  }
+
   const tree = parser.parse(expr);
   const result = [];
 
