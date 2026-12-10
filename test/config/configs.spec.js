@@ -5,6 +5,7 @@ const { configs } = require('../..');
 describe('configs', function() {
 
   it('camunda-cloud-1-0', expectRules(configs, 'camunda-cloud-1-0', {
+    'no-case-management': [ 'error', { version: '1.0' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '1.0' } ],
     'implementation': [ 'error', { version: '1.0' } ],
     'called-element': [ 'error', { version: '1.0' } ],
@@ -48,6 +49,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-1-1', expectRules(configs, 'camunda-cloud-1-1', {
+    'no-case-management': [ 'error', { version: '1.1' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '1.1' } ],
     'implementation': [ 'error', { version: '1.1' } ],
     'called-element': [ 'error', { version: '1.1' } ],
@@ -91,6 +93,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-1-2', expectRules(configs, 'camunda-cloud-1-2', {
+    'no-case-management': [ 'error', { version: '1.2' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '1.2' } ],
     'implementation': [ 'error', { version: '1.2' } ],
     'called-element': [ 'error', { version: '1.2' } ],
@@ -134,6 +137,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-1-3', expectRules(configs, 'camunda-cloud-1-3', {
+    'no-case-management': [ 'error', { version: '1.3' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '1.3' } ],
     'implementation': [ 'error', { version: '1.3' } ],
     'called-element': [ 'error', { version: '1.3' } ],
@@ -177,6 +181,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-8-0', expectRules(configs, 'camunda-cloud-8-0', {
+    'no-case-management': [ 'error', { version: '8.0' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.0' } ],
     'called-element': [ 'error', { version: '8.0' } ],
     'collapsed-subprocess': [ 'error', { version: '8.0' } ],
@@ -220,6 +225,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-8-1', expectRules(configs, 'camunda-cloud-8-1', {
+    'no-case-management': [ 'error', { version: '8.1' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.1' } ],
     'called-element': [ 'error', { version: '8.1' } ],
     'collapsed-subprocess': [ 'error', { version: '8.1' } ],
@@ -263,6 +269,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-8-2', expectRules(configs, 'camunda-cloud-8-2', {
+    'no-case-management': [ 'error', { version: '8.2' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.2' } ],
     'called-element': [ 'error', { version: '8.2' } ],
     'collapsed-subprocess': [ 'error', { version: '8.2' } ],
@@ -308,6 +315,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-8-3', expectRules(configs, 'camunda-cloud-8-3', {
+    'no-case-management': [ 'error', { version: '8.3' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.3' } ],
     'called-element': [ 'error', { version: '8.3' } ],
     'collapsed-subprocess': [ 'error', { version: '8.3' } ],
@@ -354,6 +362,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-8-4', expectRules(configs, 'camunda-cloud-8-4', {
+    'no-case-management': [ 'error', { version: '8.4' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.4' } ],
     'called-element': [ 'error', { version: '8.4' } ],
     'connector-properties': [ 'warn', { version: '8.4' } ],
@@ -399,6 +408,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-8-5', expectRules(configs, 'camunda-cloud-8-5', {
+    'no-case-management': [ 'error', { version: '8.5' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.5' } ],
     'called-element': [ 'error', { version: '8.5' } ],
     'connector-properties': [ 'warn', { version: '8.5' } ],
@@ -444,6 +454,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-8-6', expectRules(configs, 'camunda-cloud-8-6', {
+    'no-case-management': [ 'error', { version: '8.6' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.6' } ],
     'called-element': [ 'error', { version: '8.6' } ],
     'connector-properties': [ 'warn', { version: '8.6' } ],
@@ -491,6 +502,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-8-7', expectRules(configs, 'camunda-cloud-8-7', {
+    'no-case-management': [ 'error', { version: '8.7' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.7' } ],
     'ad-hoc-sub-process': [ 'error', { version: '8.7' } ],
     'called-element': [ 'error', { version: '8.7' } ],
@@ -540,6 +552,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-8-8', expectRules(configs, 'camunda-cloud-8-8', {
+    'no-case-management': [ 'error', { version: '8.8' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.8' } ],
     'ad-hoc-sub-process': [ 'error', { version: '8.8' } ],
     'agent-tool-documentation': [ 'warn', { version: '8.8' } ],
@@ -592,6 +605,7 @@ describe('configs', function() {
 
 
   it('camunda-cloud-8-9', expectRules(configs, 'camunda-cloud-8-9', {
+    'no-case-management': [ 'error', { version: '8.9' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.9' } ],
     'ad-hoc-sub-process': [ 'error', { version: '8.9' } ],
     'agent-tool-documentation': [ 'warn', { version: '8.9' } ],
@@ -644,6 +658,7 @@ describe('configs', function() {
   }));
 
   it('camunda-cloud-8-10', expectRules(configs, 'camunda-cloud-8-10', {
+    'no-case-management': [ 'error', { version: '8.10' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.10' } ],
     'ad-hoc-sub-process': [ 'error', { version: '8.10' } ],
     'agent-tool-documentation': [ 'warn', { version: '8.10' } ],
@@ -695,6 +710,12 @@ describe('configs', function() {
   }));
 
   it('camunda-cloud-8-11', expectRules(configs, 'camunda-cloud-8-11', {
+    'case': [ 'error', { version: '8.11' } ],
+    'case-call-activity': [ 'warn', { version: '8.11' } ],
+    'case-path': [ 'error', { version: '8.11' } ],
+    'parallel-stages': [ 'warn', { version: '8.11' } ],
+    'stage': [ 'error', { version: '8.11' } ],
+    'stage-name': [ 'warn', { version: '8.11' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.11' } ],
     'ad-hoc-sub-process': [ 'error', { version: '8.11' } ],
     'agent-tool-documentation': [ 'warn', { version: '8.11' } ],
@@ -785,6 +806,12 @@ describe('configs', function() {
     'cancel-execution-listener': 'error',
     'element-type': 'error',
     'called-element': 'error',
+    'case': 'error',
+    'case-call-activity': 'warn',
+    'case-path': 'error',
+    'parallel-stages': 'warn',
+    'stage': 'error',
+    'stage-name': 'warn',
     'collapsed-subprocess': 'error',
     'connector-properties': 'warn',
     'duplicate-execution-listener-headers': 'error',
@@ -823,6 +850,7 @@ describe('configs', function() {
     'no-task-listeners': 'error',
     'no-task-schedule': 'error',
     'no-template': 'error',
+    'no-case-management': 'error',
     'no-version-tag': 'error',
     'no-zeebe-properties': 'error',
     'no-zeebe-user-task': 'error',
