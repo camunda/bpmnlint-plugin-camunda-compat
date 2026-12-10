@@ -6,6 +6,10 @@ All notable changes to [bpmnlint-plugin-camunda-compat](https://github.com/camun
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FEAT`: add `case`, `case-path`, `case-call-activity`, `stage`, `stage-name` and `parallel-stages` rules for case and stage markers from Camunda 8.11 ([#293](https://github.com/camunda/bpmnlint-plugin-camunda-compat/pull/293))
+* `FEAT`: add `no-case-management` rule disallowing case and stage markers before Camunda 8.11 ([#293](https://github.com/camunda/bpmnlint-plugin-camunda-compat/pull/293))
+* `DEPS`: update to `zeebe-bpmn-moddle@2.1.0` ([#293](https://github.com/camunda/bpmnlint-plugin-camunda-compat/pull/293))
+
 ## 2.63.2
 
 * `FIX`: improve linting performance on large diagrams ([#288](https://github.com/camunda/bpmnlint-plugin-camunda-compat/pull/288), [#290](https://github.com/camunda/bpmnlint-plugin-camunda-compat/pull/290), [#291](https://github.com/camunda/bpmnlint-plugin-camunda-compat/pull/291), [#292](https://github.com/camunda/bpmnlint-plugin-camunda-compat/pull/292))

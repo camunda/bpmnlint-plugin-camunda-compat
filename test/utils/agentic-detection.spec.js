@@ -164,22 +164,15 @@ describe('utils/element - agentic detection', function() {
     });
 
 
-    describe('zeebe:agentDefinition marker (8.10+, forward-looking)', function() {
+    describe('zeebe:agentDefinition marker (8.10+)', function() {
 
-      // zeebe:agentDefinition doesn't exist in this plugin's pinned
-      // zeebe-bpmn-moddle yet (connectors#7842, open), so lax parsing drops it
-      // silently and there is no way to construct a fixture where it's
-      // actually present. These cases only guard the version gate and the
-      // no-crash behavior; the true branch activates once the moddle ships
-      // the element.
-
-      it('is false below 8.10 even if the (unparsed) XML is present', async function() {
+      it('is false below 8.10', async function() {
         expect(isAgenticAdHocSubProcess(await getAHSP('<zeebe:agentDefinition />'), '8.9')).to.be.false;
       });
 
 
-      it('is false at 8.10 today, since the marker does not parse yet', async function() {
-        expect(isAgenticAdHocSubProcess(await getAHSP('<zeebe:agentDefinition />'), '8.10')).to.be.false;
+      it('is true at 8.10', async function() {
+        expect(isAgenticAdHocSubProcess(await getAHSP('<zeebe:agentDefinition />'), '8.10')).to.be.true;
       });
 
     });
