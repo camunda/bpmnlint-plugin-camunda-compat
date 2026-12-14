@@ -142,6 +142,9 @@ const camundaCloud810Rules = withConfig({
 const camundaCloud811Rules = withConfig({
   ...omit(camundaCloud810Rules, [ 'no-case-management' ]),
   'case': 'error',
+  'case-call-activity': 'warn',
+  'case-path': 'error',
+  'parallel-stages': 'warn',
   'stage': 'error',
   'stage-name': 'warn'
 }, { version: '8.11' });
@@ -192,6 +195,8 @@ const rules = {
   'cancel-execution-listener': './rules/camunda-cloud/cancel-execution-listener',
   'called-element': './rules/camunda-cloud/called-element',
   'case': './rules/camunda-cloud/case',
+  'case-call-activity': './rules/camunda-cloud/case-call-activity',
+  'case-path': './rules/camunda-cloud/case-path',
   'collapsed-subprocess': './rules/camunda-cloud/collapsed-subprocess',
   'connector-properties': './rules/camunda-cloud/connector-properties',
   'duplicate-execution-listener-headers': './rules/camunda-cloud/duplicate-execution-listener-headers',
@@ -234,6 +239,7 @@ const rules = {
   'no-version-tag': './rules/camunda-cloud/no-version-tag',
   'no-zeebe-properties': './rules/camunda-cloud/no-zeebe-properties',
   'no-zeebe-user-task': './rules/camunda-cloud/no-zeebe-user-task',
+  'parallel-stages': './rules/camunda-cloud/parallel-stages',
   'priority-definition': './rules/camunda-cloud/priority-definition',
   'zeebe-user-task': './rules/camunda-cloud/zeebe-user-task',
   'secrets': './rules/camunda-cloud/secrets',
