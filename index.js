@@ -16,6 +16,7 @@ const camundaCloud10Rules = withConfig({
   'no-business-id': 'error',
   'no-candidate-users': 'error',
   'no-cancel-execution-listener': 'error',
+  'no-case-management': 'error',
   'no-execution-listener-headers': 'error',
   'no-execution-listeners': 'error',
   'no-expression': 'error',
@@ -138,7 +139,12 @@ const camundaCloud810Rules = withConfig({
   'unresolvable-secret-reference': 'error'
 }, { version: '8.10' });
 
-const camundaCloud811Rules = withConfig(camundaCloud810Rules, { version: '8.11' });
+const camundaCloud811Rules = withConfig({
+  ...omit(camundaCloud810Rules, [ 'no-case-management' ]),
+  'case': 'error',
+  'stage': 'error',
+  'stage-name': 'warn'
+}, { version: '8.11' });
 
 const camundaPlatform719Rules = withConfig({
   'history-time-to-live': 'info'
@@ -185,6 +191,7 @@ const rules = {
   'element-type': './rules/camunda-cloud/element-type',
   'cancel-execution-listener': './rules/camunda-cloud/cancel-execution-listener',
   'called-element': './rules/camunda-cloud/called-element',
+  'case': './rules/camunda-cloud/case',
   'collapsed-subprocess': './rules/camunda-cloud/collapsed-subprocess',
   'connector-properties': './rules/camunda-cloud/connector-properties',
   'duplicate-execution-listener-headers': './rules/camunda-cloud/duplicate-execution-listener-headers',
@@ -209,6 +216,7 @@ const rules = {
   'no-business-id': './rules/camunda-cloud/no-business-id',
   'no-before-all-execution-listener': './rules/camunda-cloud/no-before-all-execution-listener',
   'no-candidate-users': './rules/camunda-cloud/no-candidate-users',
+  'no-case-management': './rules/camunda-cloud/no-case-management',
   'no-cancel-execution-listener': './rules/camunda-cloud/no-cancel-execution-listener',
   'no-execution-listener-headers': './rules/camunda-cloud/no-execution-listener-headers',
   'no-execution-listeners': './rules/camunda-cloud/no-execution-listeners',
@@ -232,6 +240,8 @@ const rules = {
   'sequence-flow-condition': './rules/camunda-cloud/sequence-flow-condition',
   'signal-reference': './rules/camunda-cloud/signal-reference',
   'start-event-form': './rules/camunda-cloud/start-event-form',
+  'stage': './rules/camunda-cloud/stage',
+  'stage-name': './rules/camunda-cloud/stage-name',
   'start-event-form-embedded': './rules/camunda-cloud/start-event-form-embedded',
   'subscription': './rules/camunda-cloud/subscription',
   'task-listener': './rules/camunda-cloud/task-listener',
