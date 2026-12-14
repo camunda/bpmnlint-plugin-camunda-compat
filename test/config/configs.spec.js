@@ -711,6 +711,9 @@ describe('configs', function() {
 
   it('camunda-cloud-8-11', expectRules(configs, 'camunda-cloud-8-11', {
     'case': [ 'error', { version: '8.11' } ],
+    'case-call-activity': [ 'warn', { version: '8.11' } ],
+    'case-path': [ 'error', { version: '8.11' } ],
+    'parallel-stages': [ 'warn', { version: '8.11' } ],
     'stage': [ 'error', { version: '8.11' } ],
     'stage-name': [ 'warn', { version: '8.11' } ],
     'bpmnlint/start-event-required': [ 'error', { version: '8.11' } ],
@@ -804,6 +807,9 @@ describe('configs', function() {
     'element-type': 'error',
     'called-element': 'error',
     'case': 'error',
+    'case-call-activity': 'warn',
+    'case-path': 'error',
+    'parallel-stages': 'warn',
     'stage': 'error',
     'stage-name': 'warn',
     'collapsed-subprocess': 'error',

@@ -8,6 +8,7 @@ ___Note:__ Yet to be released changes appear here._
 
 * `FEAT`: add `case`, `stage` and `stage-name` rules for case and stage markers from Camunda 8.11 ([#293](https://github.com/camunda/bpmnlint-plugin-camunda-compat/pull/293))
 * `FEAT`: add `no-case-management` rule disallowing case and stage markers before Camunda 8.11 ([#293](https://github.com/camunda/bpmnlint-plugin-camunda-compat/pull/293))
+* `FEAT`: add `case-path`, `case-call-activity` and `parallel-stages` rules for case and stage markers from Camunda 8.11 ([#294](https://github.com/camunda/bpmnlint-plugin-camunda-compat/pull/294))
 * `DEPS`: update to `zeebe-bpmn-moddle@2.1.0` ([#293](https://github.com/camunda/bpmnlint-plugin-camunda-compat/pull/293))
 
 ## 2.63.2
